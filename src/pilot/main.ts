@@ -34,10 +34,13 @@ type PilotQaHandle = {
   setTrain: (trainNameOrId: string) => void;
   setCamera: (mode: CameraMode) => void;
   setSpeed: (speed: SpeedMultiplier) => void;
+  setPaused: (paused: boolean) => void;
+  setDebug: (enabled: boolean) => void;
   getTelemetry: () => PilotTelemetrySnapshot;
   getState: () => {
     hasToken: boolean;
     tilesetReady: boolean;
+    tilesLoaded: boolean;
     trainReady: boolean;
     trainName: string;
     jstTime: string;
@@ -246,6 +249,8 @@ async function bootstrap(): Promise<void> {
   let isLiveNow = initial.isLiveNow;
   let isReplayFallback = initial.isReplayFallback;
   let explicitTrain = initial.explicitTrain;
+  let isPaused = false;
+  let debugEnabled = initial.debug;
   let tilesetReady = !hasToken;
   let trainReady = false;
   let lastLeadHeightM = 48;
@@ -434,6 +439,13 @@ async function bootstrap(): Promise<void> {
     setSpeed(s: SpeedMultiplier) {
       setSpeedMultiplier(s);
     },
+    setPaused(paused: boolean) {
+      isPaused = paused;
+    },
+    setDebug(enabled: boolean) {
+      debugEnabled = enabled;
+      debugOverlay.hidden = !enabled;
+    },
     getTelemetry() {
       return telemetry.snapshot();
     },
@@ -441,6 +453,7 @@ async function bootstrap(): Promise<void> {
       return {
         hasToken,
         tilesetReady,
+        tilesLoaded: tileset ? tileset.tilesLoaded : true,
         trainReady,
         trainName: lastMotionPos.trainName,
         jstTime: formatJstSeconds(simJstSeconds),
@@ -486,7 +499,7 @@ async function bootstrap(): Promise<void> {
           syncButtons();
         }
       }
-    } else {
+    } else if (!isPaused) {
       simJstSeconds += dtSec * speed;
       if (isReplayFallback && simJstSeconds > REPLAY_END_JST_SECONDS) {
         simJstSeconds = REPLAY_START_JST_SECONDS;
@@ -533,7 +546,7 @@ async function bootstrap(): Promise<void> {
       const kmh = Math.round(pos.speedMps * 3.6);
       hudSpeed.textContent = `${kmh} км/ч`;
 
-      if (initial.debug) {
+      if (debugEnabled) {
         const snap = telemetry.snapshot();
         const sample = sampleTrackAt(track, pos.chainage);
         const tilesPending = tileset ? tileset.tilesLoaded : true;
