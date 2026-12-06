@@ -318,14 +318,14 @@ async function runVisualMatrix(browser) {
         },
         { time: moment.time, train: moment.train }
       );
-      await waitForTilesAndHeights(page, true, 14000);
+      await waitForTilesAndHeights(page, true, 22000);
 
       for (const cam of CAMERAS) {
         await page.evaluate((mode) => {
           window.__pilot.setCamera(mode);
         }, cam.mode);
         // Wait for any newly exposed tiles on camera angle change
-        await waitForTilesAndHeights(page, true, 6000);
+        await waitForTilesAndHeights(page, true, 9000);
 
         const state = await page.evaluate(() => window.__pilot.getState());
         const tel = await page.evaluate(() => window.__pilot.getTelemetry());
