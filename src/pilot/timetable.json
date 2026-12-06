@@ -1,0 +1,114 @@
+{
+  "source": "https://global.jr-central.co.jp/en/info/timetable/_pdf/shinkansen_west_bound2603.pdf",
+  "kodamaDetailSource": "https://timetables.jreast.co.jp/en/2610/train/125/128881.html",
+  "effectiveDate": "2026-03-14",
+  "timezone": "Asia/Tokyo",
+  "direction": "westbound",
+  "note": "Westbound morning trains departing Tokyo from JR Central 2026-03-14 PDF (page 2), mirrored from ShinASMR-mac/src/experience/timetable.ts. Basic PDF publishes departures only at intermediate stops; arrival is estimated as departure - 1 min (estimated: true), except Kodama 803 whose arrivals and platforms were verified against JR East's detailed timetable.",
+  "trains": [
+    {
+      "id": "nozomi-1",
+      "name": "Nozomi 1",
+      "serviceType": "Nozomi",
+      "stops": [
+        { "stationId": "tokyo", "stationName": "Tokyo", "arrival": null, "departure": "06:00" },
+        { "stationId": "shinagawa", "stationName": "Shinagawa", "arrival": "06:06", "departure": "06:07", "estimated": true },
+        { "stationId": "shin-yokohama", "stationName": "Shin-Yokohama", "arrival": "06:17", "departure": "06:18", "estimated": true }
+      ]
+    },
+    {
+      "id": "nozomi-3",
+      "name": "Nozomi 3",
+      "serviceType": "Nozomi",
+      "stops": [
+        { "stationId": "tokyo", "stationName": "Tokyo", "arrival": null, "departure": "06:15" },
+        { "stationId": "shinagawa", "stationName": "Shinagawa", "arrival": "06:21", "departure": "06:22", "estimated": true },
+        { "stationId": "shin-yokohama", "stationName": "Shin-Yokohama", "arrival": "06:32", "departure": "06:33", "estimated": true }
+      ]
+    },
+    {
+      "id": "hikari-631",
+      "name": "Hikari 631",
+      "serviceType": "Hikari",
+      "stops": [
+        { "stationId": "tokyo", "stationName": "Tokyo", "arrival": null, "departure": "06:21" },
+        { "stationId": "shinagawa", "stationName": "Shinagawa", "arrival": "06:27", "departure": "06:28", "estimated": true },
+        { "stationId": "shin-yokohama", "stationName": "Shin-Yokohama", "arrival": "06:38", "departure": "06:39", "estimated": true }
+      ]
+    },
+    {
+      "id": "nozomi-5",
+      "name": "Nozomi 5",
+      "serviceType": "Nozomi",
+      "stops": [
+        { "stationId": "tokyo", "stationName": "Tokyo", "arrival": null, "departure": "06:33" },
+        { "stationId": "shinagawa", "stationName": "Shinagawa", "arrival": "06:39", "departure": "06:40", "estimated": true },
+        { "stationId": "shin-yokohama", "stationName": "Shin-Yokohama", "arrival": "06:50", "departure": "06:51", "estimated": true }
+      ]
+    },
+    {
+      "id": "nozomi-7",
+      "name": "Nozomi 7",
+      "serviceType": "Nozomi",
+      "stops": [
+        { "stationId": "tokyo", "stationName": "Tokyo", "arrival": null, "departure": "06:48" },
+        { "stationId": "shinagawa", "stationName": "Shinagawa", "arrival": "06:54", "departure": "06:55", "estimated": true },
+        { "stationId": "shin-yokohama", "stationName": "Shin-Yokohama", "arrival": "07:05", "departure": "07:06", "estimated": true }
+      ]
+    },
+    {
+      "id": "kodama-803",
+      "name": "Kodama 803",
+      "serviceType": "Kodama",
+      "stops": [
+        { "stationId": "tokyo", "stationName": "Tokyo", "arrival": null, "departure": "06:57", "platform": "17" },
+        {
+          "stationId": "shinagawa",
+          "stationName": "Shinagawa",
+          "arrival": "07:03",
+          "departure": "07:04",
+          "platform": "24",
+          "arrivalSource": "https://timetables.jreast.co.jp/en/2610/train/125/128881.html"
+        },
+        {
+          "stationId": "shin-yokohama",
+          "stationName": "Shin-Yokohama",
+          "arrival": "07:14",
+          "departure": "07:15",
+          "platform": "3",
+          "arrivalSource": "https://timetables.jreast.co.jp/en/2610/train/125/128881.html"
+        }
+      ]
+    },
+    {
+      "id": "nozomi-233",
+      "name": "Nozomi 233",
+      "serviceType": "Nozomi",
+      "stops": [
+        { "stationId": "tokyo", "stationName": "Tokyo", "arrival": null, "departure": "07:00" },
+        { "stationId": "shinagawa", "stationName": "Shinagawa", "arrival": "07:06", "departure": "07:07", "estimated": true },
+        { "stationId": "shin-yokohama", "stationName": "Shin-Yokohama", "arrival": "07:17", "departure": "07:18", "estimated": true }
+      ]
+    },
+    {
+      "id": "hikari-701",
+      "name": "Hikari 701",
+      "serviceType": "Hikari",
+      "stops": [
+        { "stationId": "tokyo", "stationName": "Tokyo", "arrival": null, "departure": "07:03" },
+        { "stationId": "shinagawa", "stationName": "Shinagawa", "arrival": "07:09", "departure": "07:10", "estimated": true },
+        { "stationId": "shin-yokohama", "stationName": "Shin-Yokohama", "arrival": "07:20", "departure": "07:21", "estimated": true }
+      ]
+    },
+    {
+      "id": "nozomi-9",
+      "name": "Nozomi 9",
+      "serviceType": "Nozomi",
+      "stops": [
+        { "stationId": "tokyo", "stationName": "Tokyo", "arrival": null, "departure": "07:12" },
+        { "stationId": "shinagawa", "stationName": "Shinagawa", "arrival": "07:18", "departure": "07:19", "estimated": true },
+        { "stationId": "shin-yokohama", "stationName": "Shin-Yokohama", "arrival": "07:30", "departure": "07:31", "estimated": true }
+      ]
+    }
+  ]
+}
