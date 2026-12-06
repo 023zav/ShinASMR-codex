@@ -6,7 +6,82 @@
     <title>ShinASMR — 3D Pilot (Tokyo → Shinagawa → Shin-Yokohama)</title>
   </head>
   <body>
-    <div id="cesiumContainer"></div>
+    <div id="cesiumContainer" aria-label="3D карта Токайдо Синкансэн"></div>
+
+    <aside class="pilot-hud" aria-label="Панель пилота">
+      <div id="noTokenBanner" class="pilot-banner pilot-banner--notoken" hidden>
+        нет токена Cesium ion — отображён трек и поезд на эллипсоиде (добавьте
+        <code>VITE_CESIUM_ION_TOKEN</code> в <code>.env.local</code>)
+      </div>
+      <div id="replayBanner" class="pilot-banner pilot-banner--replay" hidden>
+        Сейчас по выборке поездов нет — повтор утра
+      </div>
+
+      <section class="pilot-card">
+        <div class="pilot-header">
+          <div class="pilot-train-row">
+            <span id="hudTrainName" class="pilot-train-name">Nozomi 1</span>
+            <select id="trainSelect" class="pilot-train-select" aria-label="Выбор поезда"></select>
+          </div>
+          <div id="hudClock" class="pilot-clock">05:55:00 JST</div>
+        </div>
+
+        <div class="pilot-metrics">
+          <div>
+            <div class="pilot-metric-label">Следующая остановка</div>
+            <div id="hudNextStop" class="pilot-metric-value">Shinagawa</div>
+          </div>
+          <div class="pilot-speed-cell">
+            <div class="pilot-metric-label">скорость (модель)</div>
+            <div id="hudSpeed" class="pilot-metric-value">0 км/ч</div>
+          </div>
+        </div>
+
+        <div class="pilot-controls">
+          <div class="pilot-btn-row" role="group" aria-label="Камера">
+            <button id="camRear" class="pilot-btn" type="button" data-cam="rear" aria-pressed="true">
+              1 Дрон сзади
+            </button>
+            <button id="camSide" class="pilot-btn" type="button" data-cam="side" aria-pressed="false">
+              2 Сбоку
+            </button>
+            <button id="camFree" class="pilot-btn" type="button" data-cam="free" aria-pressed="false">
+              3 Свободная
+            </button>
+          </div>
+
+          <div class="pilot-btn-row" role="group" aria-label="Время и скорость">
+            <button id="btnNow" class="pilot-btn" type="button" aria-pressed="false">Сейчас</button>
+            <button id="speed1" class="pilot-btn" type="button" data-speed="1" aria-pressed="true">
+              1×
+            </button>
+            <button id="speed10" class="pilot-btn" type="button" data-speed="10" aria-pressed="false">
+              10×
+            </button>
+            <button id="speed60" class="pilot-btn" type="button" data-speed="60" aria-pressed="false">
+              60×
+            </button>
+          </div>
+        </div>
+
+        <div class="pilot-disclaimer">
+          Расписание: JR Central PDF 14.03.2026, выборка; прибытия оценочные
+        </div>
+      </section>
+    </aside>
+
+    <div id="debugOverlay" class="pilot-debug" hidden>
+      <div class="pilot-debug-title">Pilot Debug (?debug)</div>
+      <div id="debugBody">Загрузка…</div>
+    </div>
+
+    <footer class="pilot-attributions" aria-label="Источники данных и атрибуция">
+      3D Tiles: Google / Cesium ion · Трек:
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer"
+        >© OpenStreetMap contributors, ODbL</a
+      >
+    </footer>
+
     <script type="module" src="/src/pilot/main.ts"></script>
   </body>
 </html>
