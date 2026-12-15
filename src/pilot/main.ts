@@ -387,6 +387,7 @@ async function bootstrap(): Promise<void> {
     if (!chosen) return;
     currentTrainId = chosen.id;
     explicitTrain = true;
+    isReplayFallback = false;
     const pos = positionAt(currentTrainId, simJstSeconds, { track });
     if (pos.state === "before" || pos.state === "after") {
       // Jump to 2 min before chosen train's Tokyo departure so user sees it right away

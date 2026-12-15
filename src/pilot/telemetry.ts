@@ -13,6 +13,7 @@ export type PilotTelemetrySnapshot = {
 };
 
 const TILE_HOSTS = new Set(["tile.googleapis.com", "assets.ion.cesium.com"]);
+const MAX_SEEN_RESOURCE_ENTRIES = 2000;
 
 export class PilotTelemetry {
   private rootLoads = 0;
@@ -71,6 +72,12 @@ export class PilotTelemetry {
             const key = `${entry.startTime.toFixed(2)}:${entry.name.split("?")[0]}`;
             if (!this.seenResourceEntries.has(key)) {
               this.seenResourceEntries.add(key);
+              if (this.seenResourceEntries.size > MAX_SEEN_RESOURCE_ENTRIES) {
+                const oldest = this.seenResourceEntries.values().next().value;
+                if (oldest !== undefined) {
+                  this.seenResourceEntries.delete(oldest);
+                }
+              }
               // Only count if initiatorType wasn't already counted by fetch/xmlhttprequest
               const res = entry as PerformanceResourceTiming;
               if (res.initiatorType !== "fetch" && res.initiatorType !== "xmlhttprequest") {
