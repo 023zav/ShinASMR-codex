@@ -32,3 +32,6 @@ yarn-error.log*
 
 # Visual QA captures (regenerate with `npm run qa:visual`)
 qa/screenshots/
+
+# Cesium pilot visual QA captures
+output/qa-cesium-pilot/
